@@ -94,6 +94,46 @@ python dual_dimension_test.py
 
 Reinforcement learning agents in `agent/`: Turtle, Moving Average, Signal Rolling, Policy Gradient, Q-Learning (Double/Duel/Recurrent/Curiosity variants), Evolution Strategy, Actor-Critic, Neuro-Evolution, ABCD strategy, and more — 23 in total.
 
+## Prediction Results
+
+*Results from the original repository's tests, for reference only.*
+
+### Deep Learning Model Predictions
+
+| Model | Accuracy | Preview |
+|-------|----------|---------|
+| LSTM | 95.69% | ![LSTM](output/lstm.png) |
+| LSTM Seq2Seq VAE | 95.42% | ![LSTM Seq2Seq VAE](output/lstm-seq2seq-vae.png) |
+| Dilated-CNN Seq2Seq | **95.86%** | ![Dilated-CNN](output/dilated-cnn-seq2seq.png) |
+| Attention-is-all-you-Need | 94.25% | ![Attention](output/attention-is-all-you-need.png) |
+| GRU | 94.63% | ![GRU](output/gru.png) |
+| CNN Seq2Seq | 90.74% | ![CNN](output/cnn-seq2seq.png) |
+
+Training: from start timestamp to last 30 days. Testing: last 30 days. Repeated 10 times, averaged.
+
+### Trading Agent Performance
+
+| Agent | Strategy | Preview |
+|-------|----------|---------|
+| Turtle Trading | Channel breakout | ![Turtle](output-agent/turtle-agent.png) |
+| Moving Average | MA crossover | ![MA](output-agent/moving-average-agent.png) |
+| Evolution Strategy | Evolutionary optimization | ![ES](output-agent/evolution-strategy.png) |
+| Actor-Critic | Policy gradient | ![AC](output-agent/actor-critic.png) |
+| Q-Learning | Reinforcement learning | ![Q-Learning](output-agent/q-learning-agent.png) |
+| Neuro-Evolution | Neural evolution | ![Neuro-Evolution](output-agent/neuro-evolution.png) |
+
+> Each agent buys or sells 1 unit per transaction.
+
+### Analysis & Simulation
+
+| Analysis | Preview |
+|----------|---------|
+| Outlier detection (K-Means/SVM/Gaussian) | ![Outliers](misc/outliers.png) |
+| Overbought/Oversold analysis | ![Overbought](misc/overbought-oversold.png) |
+| Stock selection analysis | ![Which Stock](misc/which-stock.png) |
+| Simple Monte Carlo | ![Monte Carlo](simulation/monte-carlo-simple.png) |
+| Portfolio optimization | ![Portfolio](simulation/portfolio-optimization.png) |
+
 ## Related Projects
 
 - [huseinzol05/Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models) — Original repository

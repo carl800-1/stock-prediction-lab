@@ -94,6 +94,46 @@ python dual_dimension_test.py
 
 Ejen pembelajaran pengukuhan dalam `agent/`: Turtle, Moving Average, Signal Rolling, Policy Gradient, Q-Learning (varian Double/Duel/Recurrent/Curiosity), Evolution Strategy, Actor-Critic, Neuro-Evolution, strategi ABCD, dan banyak lagi — 23 jumlah keseluruhan.
 
+## Keputusan Ramalan
+
+*Keputusan daripada ujian repositori asal, untuk rujukan sahaja.*
+
+### Ramalan Model Pembelajaran Mendalam
+
+| Model | Ketepatan | Pratonton |
+|-------|-----------|-----------|
+| LSTM | 95.69% | ![LSTM](output/lstm.png) |
+| LSTM Seq2Seq VAE | 95.42% | ![LSTM Seq2Seq VAE](output/lstm-seq2seq-vae.png) |
+| Dilated-CNN Seq2Seq | **95.86%** | ![Dilated-CNN](output/dilated-cnn-seq2seq.png) |
+| Attention-is-all-you-Need | 94.25% | ![Attention](output/attention-is-all-you-need.png) |
+| GRU | 94.63% | ![GRU](output/gru.png) |
+| CNN Seq2Seq | 90.74% | ![CNN](output/cnn-seq2seq.png) |
+
+Latihan: dari cap masa mula hingga 30 hari terakhir. Ujian: 30 hari terakhir. Diulang 10 kali, purata.
+
+### Prestasi Ejen Dagangan
+
+| Ejen | Strategi | Pratonton |
+|------|----------|-----------|
+| Turtle Trading | Penembusan saluran | ![Turtle](output-agent/turtle-agent.png) |
+| Moving Average | Persilangan MA | ![MA](output-agent/moving-average-agent.png) |
+| Evolution Strategy | Pengoptimuman evolusi | ![ES](output-agent/evolution-strategy.png) |
+| Actor-Critic | Kecerunan dasar | ![AC](output-agent/actor-critic.png) |
+| Q-Learning | Pembelajaran pengukuhan | ![Q-Learning](output-agent/q-learning-agent.png) |
+| Neuro-Evolution | Evolusi saraf | ![Neuro-Evolution](output-agent/neuro-evolution.png) |
+
+> Setiap ejen membeli atau menjual 1 unit setiap transaksi.
+
+### Analisis & Simulasi
+
+| Analisis | Pratonton |
+|----------|-----------|
+| Pengesanan outlier (K-Means/SVM/Gaussian) | ![Outliers](misc/outliers.png) |
+| Analisis terlebih beli/terlebih jual | ![Overbought](misc/overbought-oversold.png) |
+| Analisis pemilihan saham | ![Which Stock](misc/which-stock.png) |
+| Simulasi Monte Carlo ringkas | ![Monte Carlo](simulation/monte-carlo-simple.png) |
+| Pengoptimuman portfolio | ![Portfolio](simulation/portfolio-optimization.png) |
+
 ## Projek Berkaitan
 
 - [huseinzol05/Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models) — Repositori asal

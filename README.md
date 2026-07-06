@@ -94,6 +94,46 @@ python dual_dimension_test.py    # 双维度测试
 
 强化学习 Agent（`agent/` 目录）：Turtle、移动平均、信号滚动、Policy Gradient、Q-Learning（含 Double/Duel/Recurrent/Curiosity 变体）、Evolution Strategy、Actor-Critic、Neuro-Evolution、ABCD 策略等 23 种。
 
+## 预测结果示例
+
+*以下结果来自原始仓库的测试，供参考。*
+
+### 深度学习模型预测
+
+| 模型 | 准确率 | 示例 |
+|------|--------|------|
+| LSTM | 95.69% | ![LSTM](output/lstm.png) |
+| LSTM Seq2Seq VAE | 95.42% | ![LSTM Seq2Seq VAE](output/lstm-seq2seq-vae.png) |
+| Dilated-CNN Seq2Seq | **95.86%** | ![Dilated-CNN](output/dilated-cnn-seq2seq.png) |
+| Attention-is-all-you-Need | 94.25% | ![Attention](output/attention-is-all-you-need.png) |
+| GRU | 94.63% | ![GRU](output/gru.png) |
+| CNN Seq2Seq | 90.74% | ![CNN](output/cnn-seq2seq.png) |
+
+训练集使用起始时间戳至最后 30 天数据，测试集使用最后 30 天数据，重复实验 10 次取平均。
+
+### 交易 Agent 表现
+
+| Agent | 策略 | 示例 |
+|-------|------|------|
+| Turtle Trading | 通道突破 | ![Turtle](output-agent/turtle-agent.png) |
+| Moving Average | 均线交叉 | ![MA](output-agent/moving-average-agent.png) |
+| Evolution Strategy | 进化策略 | ![ES](output-agent/evolution-strategy.png) |
+| Actor-Critic | 策略梯度 | ![AC](output-agent/actor-critic.png) |
+| Q-Learning | 强化学习 | ![Q-Learning](output-agent/q-learning-agent.png) |
+| Neuro-Evolution | 神经进化 | ![Neuro-Evolution](output-agent/neuro-evolution.png) |
+
+> 每个 Agent 每次交易仅买卖 1 单位。
+
+### 分析与仿真
+
+| 分析 | 示例 |
+|------|------|
+| 异常检测（K-Means/SVM/Gaussian） | ![Outliers](misc/outliers.png) |
+| 超买超卖分析 | ![Overbought](misc/overbought-oversold.png) |
+| 选股分析 | ![Which Stock](misc/which-stock.png) |
+| 蒙特卡洛简单模拟 | ![Monte Carlo](simulation/monte-carlo-simple.png) |
+| 投资组合优化 | ![Portfolio](simulation/portfolio-optimization.png) |
+
 ## 相关项目
 
 - [huseinzol05/Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models) — 原始仓库
