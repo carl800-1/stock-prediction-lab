@@ -1,337 +1,182 @@
+# 📈 Stock Prediction Lab
+
+> **本项目源自 [huseinzol05/Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models)**
+>
+> **This project is derived from [huseinzol05/Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models)**
+>
+> **Terima kasih kepada [Husein Zolkepli](https://github.com/huseinzol05) atas karya asli yang luar biasa! 🙏**
+>
+> 衷心感谢原作者 **Husein Zolkepli** 的杰出工作！原始仓库包含了丰富的机器学习和深度学习股票预测模型、交易 Agent 及仿真系统，是本项目的基础。
+
+---
+
 <p align="center">
-    <a href="#readme">
-        <img alt="logo" width="50%" src="output/evolution-strategy.png">
-    </a>
+  <a href="#readme">
+    <img alt="logo" width="50%" src="output/evolution-strategy.png">
+  </a>
 </p>
 <p align="center">
   <a href="https://github.com/huseinzol05/Stock-Prediction-Models/blob/master/LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-Apache--License--2.0-yellow.svg"></a>
   <a href="#"><img src="https://img.shields.io/badge/deeplearning-30--models-success.svg"></a>
   <a href="#"><img src="https://img.shields.io/badge/agent-23--models-success.svg"></a>
+  <a href="#"><img src="https://img.shields.io/badge/A%E8%82%A1%E6%B5%8B%E8%AF%95-4--models-blue.svg"></a>
 </p>
 
 ---
 
-**Stock-Prediction-Models**, Gathers machine learning and deep learning models for Stock forecasting, included trading bots and simulations.
-
-## Table of contents
-  * [Models](#models)
-  * [Agents](#agents)
-  * [Realtime Agent](realtime-agent)
-  * [Data Explorations](#data-explorations)
-  * [Simulations](#simulations)
-  * [Tensorflow-js](#tensorflow-js)
-  * [Misc](#misc)
-  * [Results](#results)
-    * [Results Agent](#results-agent)
-    * [Results signal prediction](#results-signal-prediction)
-    * [Results analysis](#results-analysis)
-    * [Results simulation](#results-simulation)
-
-## Contents
-
-### Models
-
-#### [Deep-learning models](deep-learning)
- 1. LSTM
- 2. LSTM Bidirectional
- 3. LSTM 2-Path
- 4. GRU
- 5. GRU Bidirectional
- 6. GRU 2-Path
- 7. Vanilla
- 8. Vanilla Bidirectional
- 9. Vanilla 2-Path
- 10. LSTM Seq2seq
- 11. LSTM Bidirectional Seq2seq
- 12. LSTM Seq2seq VAE
- 13. GRU Seq2seq
- 14. GRU Bidirectional Seq2seq
- 15. GRU Seq2seq VAE
- 16. Attention-is-all-you-Need
- 17. CNN-Seq2seq
- 18. Dilated-CNN-Seq2seq
+<!-- ====== 中文版本 ====== -->
+
+# 🇨🇳 中文说明
+
+## 项目简介
+
+**Stock Prediction Lab** 是一个综合性的股票预测研究项目，涵盖：
+
+- **机器学习/深度学习预测模型**：LSTM、GRU、Transformer 等 18 种模型
+- **交易 Agent**：23 种强化学习交易策略（Q-Learning、Actor-Critic、进化策略等）
+- **Stacking 集成模型**：多模型融合预测
+- **仿真系统**：蒙特卡洛模拟、投资组合优化
+- **A 股模型对比测试**：4 个开源模型的滚动回测对比（新增）
+
+## 新增内容（A 股测试）
+
+| 内容 | 说明 |
+|------|------|
+| 📊 **4 模型对比测试** | `backtest/4_models_final.py` — abu / myhhub / go-stock / LSTM 对比 |
+| 📈 **滚动回测** | `backtest/rolling_backtest.py` — Walk-Forward 验证 |
+| 📐 **双维度测试** | `backtest/dual_dimension_test.py` — 短期+长期预测评估 |
+| 📝 **实验报告** | `backtest/EXPERIMENT_REPORT.md` — 完整测试分析 |
+
+## 目录结构
 
-**Bonus**
+```
+├── backtest/              # A 股 4 模型对比测试（新增）
+├── deep-learning/         # 18 种深度学习模型
+├── agent/                 # 23 种交易 Agent
+├── stacking/              # 集成模型
+├── simulation/            # 蒙特卡洛仿真
+├── realtime-agent/        # 实时交易 Agent
+├── stock-forecasting-js/  # TensorFlow.js 前端展示
+├── free-agent/            # 自由 Agent
+├── misc/                  # 数据分析与研究
+├── dataset/               # 数据集
+├── output/                # 预测结果图表
+└── output-agent/          # Agent 交易结果图表
+```
 
-1. How to use one of the model to forecast `t + N`, [how-to-forecast.ipynb](deep-learning/how-to-forecast.ipynb)
-2. Consensus, how to use sentiment data to forecast `t + N`, [sentiment-consensus.ipynb](deep-learning/sentiment-consensus.ipynb)
+## 快速开始
 
-#### [Stacking models](stacking)
- 1. Deep Feed-forward Auto-Encoder Neural Network to reduce dimension + Deep Recurrent Neural Network + ARIMA + Extreme Boosting Gradient Regressor
- 2. Adaboost + Bagging + Extra Trees + Gradient Boosting + Random Forest + XGB
+```bash
+# 克隆
+git clone https://github.com/carl800-1/stock-prediction-lab.git
+cd stock-prediction-lab
 
-### [Agents](agent)
+# 运行 A 股模型对比
+cd backtest
+pip install -r requirements.txt  # 安装依赖
+python 4_models_final.py         # 运行 4 模型对比
+python rolling_backtest.py       # 滚动回测
+python dual_dimension_test.py    # 双维度测试
+```
 
-1. Turtle-trading agent
-2. Moving-average agent
-3. Signal rolling agent
-4. Policy-gradient agent
-5. Q-learning agent
-6. Evolution-strategy agent
-7. Double Q-learning agent
-8. Recurrent Q-learning agent
-9. Double Recurrent Q-learning agent
-10. Duel Q-learning agent
-11. Double Duel Q-learning agent
-12. Duel Recurrent Q-learning agent
-13. Double Duel Recurrent Q-learning agent
-14. Actor-critic agent
-15. Actor-critic Duel agent
-16. Actor-critic Recurrent agent
-17. Actor-critic Duel Recurrent agent
-18. Curiosity Q-learning agent
-19. Recurrent Curiosity Q-learning agent
-20. Duel Curiosity Q-learning agent
-21. Neuro-evolution agent
-22. Neuro-evolution with Novelty search agent
-23. ABCD strategy agent
+## 许可证
 
-### [Data Explorations](misc)
+本项目遵循 Apache License 2.0（继承自原始项目）。
 
-1. stock market study on TESLA stock, [tesla-study.ipynb](misc/tesla-study.ipynb)
-2. Outliers study using K-means, SVM, and Gaussian on TESLA stock, [outliers.ipynb](misc/outliers.ipynb)
-3. Overbought-Oversold study on TESLA stock, [overbought-oversold.ipynb](misc/overbought-oversold.ipynb)
-4. Which stock you need to buy? [which-stock.ipynb](misc/which-stock.ipynb)
+---
 
-### [Simulations](simulation)
+<!-- ====== English Version ====== -->
 
-1. Simple Monte Carlo, [monte-carlo-drift.ipynb](simulation/monte-carlo-drift.ipynb)
-2. Dynamic volatility Monte Carlo, [monte-carlo-dynamic-volatility.ipynb](simulation/monte-carlo-dynamic-volatility.ipynb)
-3. Drift Monte Carlo, [monte-carlo-drift.ipynb](simulation/monte-carlo-drift.ipynb)
-4. Multivariate Drift Monte Carlo BTC/USDT with Bitcurate sentiment, [multivariate-drift-monte-carlo.ipynb](simulation/multivariate-drift-monte-carlo.ipynb)
-5. Portfolio optimization, [portfolio-optimization.ipynb](simulation/portfolio-optimization.ipynb), inspired from https://pythonforfinance.net/2017/01/21/investment-portfolio-optimisation-with-python/
+# 🇬🇧 English
 
-### [Tensorflow-js](stock-forecasting-js)
+## Overview
 
-I code [LSTM Recurrent Neural Network](deep-learning/1.lstm.ipynb) and [Simple signal rolling agent](agent/simple-agent.ipynb) inside Tensorflow JS, you can try it here, [huseinhouse.com/stock-forecasting-js](https://huseinhouse.com/stock-forecasting-js/), you can download any historical CSV and upload dynamically.
+**Stock Prediction Lab** is a comprehensive stock forecasting research project, covering:
 
-### [Misc](misc)
+- **ML/DL Prediction Models**: 18 models including LSTM, GRU, Transformer, etc.
+- **Trading Agents**: 23 reinforcement learning trading strategies (Q-Learning, Actor-Critic, Evolutionary Strategies, etc.)
+- **Stacking Ensembles**: Multi-model fusion predictions
+- **Simulations**: Monte Carlo simulations, portfolio optimization
+- **A-Share Model Benchmark**: Walk-forward backtest comparing 4 open-source models against A-share (Chinese stock market) data (newly added)
 
-1. fashion trending prediction with cross-validation, [fashion-forecasting.ipynb](misc/fashion-forecasting.ipynb)
-2. Bitcoin analysis with LSTM prediction, [bitcoin-analysis-lstm.ipynb](misc/bitcoin-analysis-lstm.ipynb)
-3. Kijang Emas Bank Negara, [kijang-emas-bank-negara.ipynb](misc/kijang-emas-bank-negara.ipynb)
+## New: A-Share Model Benchmark
 
-## Results
+| Component | Description |
+|-----------|-------------|
+| 📊 **4-Model Comparison** | `backtest/4_models_final.py` — abu / myhhub / go-stock / LSTM |
+| 📈 **Rolling Backtest** | `backtest/rolling_backtest.py` — Walk-Forward validation |
+| 📐 **Dual-Dimension Test** | `backtest/dual_dimension_test.py` — Short-term + long-term evaluation |
+| 📝 **Experiment Report** | `backtest/EXPERIMENT_REPORT.md` — Full analysis & findings |
 
-### Results Agent
+## Directory Structure
 
-**This agent only able to buy or sell 1 unit per transaction.**
+```
+├── backtest/              # A-share 4-model benchmark (new)
+├── deep-learning/         # 18 deep learning models
+├── agent/                 # 23 trading agents
+├── stacking/              # Ensemble stacking models
+├── simulation/            # Monte Carlo simulations
+├── realtime-agent/        # Real-time trading agents
+├── stock-forecasting-js/  # TensorFlow.js frontend
+├── free-agent/            # Free agents
+├── misc/                  # Data analysis & research
+├── dataset/               # Stock datasets
+├── output/                # Prediction result charts
+└── output-agent/          # Agent trading result charts
+```
 
-1. Turtle-trading agent, [turtle-agent.ipynb](agent/1.turtle-agent.ipynb)
+## Quick Start
 
-<img src="output-agent/turtle-agent.png" width="70%" align="">
+```bash
+# Clone
+git clone https://github.com/carl800-1/stock-prediction-lab.git
+cd stock-prediction-lab
 
-2. Moving-average agent, [moving-average-agent.ipynb](agent/2.moving-average-agent.ipynb)
+# Run A-share model benchmark
+cd backtest
+pip install -r requirements.txt
+python 4_models_final.py
+python rolling_backtest.py
+python dual_dimension_test.py
+```
 
-<img src="output-agent/moving-average-agent.png" width="70%" align="">
+## License
 
-3. Signal rolling agent, [signal-rolling-agent.ipynb](agent/3.signal-rolling-agent.ipynb)
+Apache License 2.0 (inherited from the original project).
 
-<img src="output-agent/signal-rolling-agent.png" width="70%" align="">
+---
 
-4. Policy-gradient agent, [policy-gradient-agent.ipynb](agent/4.policy-gradient-agent.ipynb)
+<!-- ====== 原创作者致谢 / Credits ====== -->
 
-<img src="output-agent/policy-gradient-agent.png" width="70%" align="">
+# 🙏 致谢 / Credits / Penghargaan
 
-5. Q-learning agent, [q-learning-agent.ipynb](agent/5.q-learning-agent.ipynb)
+### 原始作者 / Original Author / Pengarang Asli
 
-<img src="output-agent/q-learning-agent.png" width="70%" align="">
+本项目基于 **[Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models)** 由 **[Husein Zolkepli](https://github.com/huseinzol05)** 创作，并在此致谢其杰出贡献。
 
-6. Evolution-strategy agent, [evolution-strategy-agent.ipynb](agent/6.evolution-strategy-agent.ipynb)
+This project is based on **[Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models)** by **[Husein Zolkepli](https://github.com/huseinzol05)** — thank you for your outstanding work! 🙌
 
-<img src="output-agent/evolution-strategy-agent.png" width="70%" align="">
+Projek ini berdasarkan **[Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models)** oleh **[Husein Zolkepli](https://github.com/huseinzol05)** — terima kasih atas sumbangan yang luar biasa! 🙌
 
-7. Double Q-learning agent, [double-q-learning-agent.ipynb](agent/7.double-q-learning-agent.ipynb)
+### 原始仓库包含 / The Original Repo Includes / Repositori Asal Termasuk
 
-<img src="output-agent/double-q-learning.png" width="70%" align="">
+| English | 中文 | Bahasa Melayu |
+|---------|------|---------------|
+| 30+ ML/DL models | 30+ 机器/深度学习模型 | 30+ model ML/DL |
+| 23 trading agents | 23 种交易 Agent | 23 ejen dagangan |
+| Monte Carlo simulations | 蒙特卡洛仿真 | Simulasi Monte Carlo |
+| TensorFlow.js frontend | 前端可视化 | Paparan hadapan JS |
+| Stacking ensembles | 集成模型 | Model ensembel |
+| Real-time trading | 实时交易 | Dagangan masa nyata |
 
-8. Recurrent Q-learning agent, [recurrent-q-learning-agent.ipynb](agent/8.recurrent-q-learning-agent.ipynb)
+### 新增内容 / Additions / Penambahan
 
-<img src="output-agent/recurrent-q-learning.png" width="70%" align="">
+由 **carl800-1** 新增的 A 股 4 模型对比测试（`backtest/` 目录）。
 
-9. Double Recurrent Q-learning agent, [double-recurrent-q-learning-agent.ipynb](agent/9.double-recurrent-q-learning-agent.ipynb)
+A-share 4-model benchmark comparison (`backtest/` directory) added by **carl800-1**.
 
-<img src="output-agent/double-recurrent-q-learning.png" width="70%" align="">
+---
 
-10. Duel Q-learning agent, [duel-q-learning-agent.ipynb](agent/10.duel-q-learning-agent.ipynb)
-
-<img src="output-agent/double-q-learning.png" width="70%" align="">
-
-11. Double Duel Q-learning agent, [double-duel-q-learning-agent.ipynb](agent/11.double-duel-q-learning-agent.ipynb)
-
-<img src="output-agent/double-duel-q-learning.png" width="70%" align="">
-
-12. Duel Recurrent Q-learning agent, [duel-recurrent-q-learning-agent.ipynb](agent/12.duel-recurrent-q-learning-agent.ipynb)
-
-<img src="output-agent/duel-recurrent-q-learning.png" width="70%" align="">
-
-13. Double Duel Recurrent Q-learning agent, [double-duel-recurrent-q-learning-agent.ipynb](agent/13.double-duel-recurrent-q-learning-agent.ipynb)
-
-<img src="output-agent/double-duel-recurrent-q-learning.png" width="70%" align="">
-
-14. Actor-critic agent, [actor-critic-agent.ipynb](agent/14.actor-critic-agent.ipynb)
-
-<img src="output-agent/actor-critic.png" width="70%" align="">
-
-15. Actor-critic Duel agent, [actor-critic-duel-agent.ipynb](agent/14.actor-critic-duel-agent.ipynb)
-
-<img src="output-agent/actor-critic-duel.png" width="70%" align="">
-
-16. Actor-critic Recurrent agent, [actor-critic-recurrent-agent.ipynb](agent/16.actor-critic-recurrent-agent.ipynb)
-
-<img src="output-agent/actor-critic-recurrent.png" width="70%" align="">
-
-17. Actor-critic Duel Recurrent agent, [actor-critic-duel-recurrent-agent.ipynb](agent/17.actor-critic-duel-recurrent-agent.ipynb)
-
-<img src="output-agent/actor-critic-duel-recurrent.png" width="70%" align="">
-
-18. Curiosity Q-learning agent, [curiosity-q-learning-agent.ipynb](agent/18.curiosity-q-learning-agent.ipynb)
-
-<img src="output-agent/curiosity-q-learning.png" width="70%" align="">
-
-19. Recurrent Curiosity Q-learning agent, [recurrent-curiosity-q-learning.ipynb](agent/19.recurrent-curiosity-q-learning-agent.ipynb)
-
-<img src="output-agent/recurrent-curiosity-q-learning.png" width="70%" align="">
-
-20. Duel Curiosity Q-learning agent, [duel-curiosity-q-learning-agent.ipynb](agent/20.duel-curiosity-q-learning-agent.ipynb)
-
-<img src="output-agent/duel-curiosity-q-learning.png" width="70%" align="">
-
-21. Neuro-evolution agent, [neuro-evolution.ipynb](agent/21.neuro-evolution-agent.ipynb)
-
-<img src="output-agent/neuro-evolution.png" width="70%" align="">
-
-22. Neuro-evolution with Novelty search agent, [neuro-evolution-novelty-search.ipynb](agent/22.neuro-evolution-novelty-search-agent.ipynb)
-
-<img src="output-agent/neuro-evolution-novelty-search.png" width="70%" align="">
-
-23. ABCD strategy agent, [abcd-strategy.ipynb](agent/23.abcd-strategy-agent.ipynb)
-
-<img src="output-agent/abcd-strategy.png" width="70%" align="">
-
-### Results signal prediction
-
-I will cut the dataset to train and test datasets,
-
-1. Train dataset derived from starting timestamp until last 30 days
-2. Test dataset derived from last 30 days until end of the dataset
-
-So we will let the model do forecasting based on last 30 days, and we will going to repeat the experiment for 10 times. You can increase it locally if you want, and tuning parameters will help you by a lot.
-
-1. LSTM, accuracy 95.693%, time taken for 1 epoch 01:09
-
-<img src="output/lstm.png" width="70%" align="">
-
-2. LSTM Bidirectional, accuracy 93.8%, time taken for 1 epoch 01:40
-
-<img src="output/bidirectional-lstm.png" width="70%" align="">
-
-3. LSTM 2-Path, accuracy 94.63%, time taken for 1 epoch 01:39
-
-<img src="output/lstm-2path.png" width="70%" align="">
-
-4. GRU, accuracy 94.63%, time taken for 1 epoch 02:10
-
-<img src="output/gru.png" width="70%" align="">
-
-5. GRU Bidirectional, accuracy 92.5673%, time taken for 1 epoch 01:40
-
-<img src="output/bidirectional-gru.png" width="70%" align="">
-
-6. GRU 2-Path, accuracy 93.2117%, time taken for 1 epoch 01:39
-
-<img src="output/gru-2path.png" width="70%" align="">
-
-7. Vanilla, accuracy 91.4686%, time taken for 1 epoch 00:52
-
-<img src="output/vanilla.png" width="70%" align="">
-
-8. Vanilla Bidirectional, accuracy 88.9927%, time taken for 1 epoch 01:06
-
-<img src="output/bidirectional-vanilla.png" width="70%" align="">
-
-9. Vanilla 2-Path, accuracy 91.5406%, time taken for 1 epoch 01:08
-
-<img src="output/vanilla-2path.png" width="70%" align="">
-
-10. LSTM Seq2seq, accuracy 94.9817%, time taken for 1 epoch 01:36
-
-<img src="output/lstm-seq2seq.png" width="70%" align="">
-
-11. LSTM Bidirectional Seq2seq, accuracy 94.517%, time taken for 1 epoch 02:30
-
-<img src="output/bidirectional-lstm-seq2seq.png" width="70%" align="">
-
-12. LSTM Seq2seq VAE, accuracy 95.4190%, time taken for 1 epoch 01:48
-
-<img src="output/lstm-seq2seq-vae.png" width="70%" align="">
-
-13. GRU Seq2seq, accuracy 90.8854%, time taken for 1 epoch 01:34
-
-<img src="output/gru-seq2seq.png" width="70%" align="">
-
-14. GRU Bidirectional Seq2seq, accuracy 67.9915%, time taken for 1 epoch 02:30
-
-<img src="output/bidirectional-gru-seq2seq.png" width="70%" align="">
-
-15. GRU Seq2seq VAE, accuracy 89.1321%, time taken for 1 epoch 01:48
-
-<img src="output/gru-seq2seq-vae.png" width="70%" align="">
-
-16. Attention-is-all-you-Need, accuracy 94.2482%, time taken for 1 epoch 01:41
-
-<img src="output/attention-is-all-you-need.png" width="70%" align="">
-
-17. CNN-Seq2seq, accuracy 90.74%, time taken for 1 epoch 00:43
-
-<img src="output/cnn-seq2seq.png" width="70%" align="">
-
-18. Dilated-CNN-Seq2seq, accuracy 95.86%, time taken for 1 epoch 00:14
-
-<img src="output/dilated-cnn-seq2seq.png" width="70%" align="">
-
-**Bonus**
-
-1. How to forecast,
-
-<img src="output/how-to-forecast.png" width="70%" align="">
-
-2. Sentiment consensus,
-
-<img src="output/sentiment-consensus.png" width="70%" align="">
-
-### Results analysis
-
-1. Outliers study using K-means, SVM, and Gaussian on TESLA stock
-
-<img src="misc/outliers.png" width="70%" align="">
-
-2. Overbought-Oversold study on TESLA stock
-
-<img src="misc/overbought-oversold.png" width="70%" align="">
-
-3. Which stock you need to buy?
-
-<img src="misc/which-stock.png" width="40%" align="">
-
-### Results simulation
-
-1. Simple Monte Carlo
-
-<img src="simulation/monte-carlo-simple.png" width="70%" align="">
-
-2. Dynamic volatity Monte Carlo
-
-<img src="simulation/monte-carlo-dynamic-volatility.png" width="70%" align="">
-
-3. Drift Monte Carlo
-
-<img src="simulation/monte-carlo-drift.png" width="70%" align="">
-
-4. Multivariate Drift Monte Carlo BTC/USDT with Bitcurate sentiment
-
-<img src="simulation/multivariate-drift-monte-carlo.png" width="70%" align="">
-
-5. Portfolio optimization
-
-<img src="simulation/portfolio-optimization.png" width="40%" align="">
+> ⚠️ **免责声明 / Disclaimer**: 本项目仅供学习和研究目的，不构成任何投资建议。股市有风险，投资需谨慎。
+>
+> This project is for educational and research purposes only. It does not constitute financial advice. Stock market investment carries risks.
