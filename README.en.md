@@ -1,44 +1,52 @@
-# 📈 Stock Prediction Lab
+# Stock Prediction Lab
 
-> **This project is derived from [huseinzol05/Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models)**
->
-> Special thanks to the original author **Husein Zolkepli** for his outstanding work! 🙏
->
-> The original repository contains a rich collection of machine learning and deep learning models for stock forecasting, including trading bots and simulations.
+[简体中文](README.md) | English | [Bahasa Melayu](README.ms.md)
 
-<p align="center">
-  <a href="README.md">← Back to language selection</a>
-</p>
+![GitHub Repo stars](https://img.shields.io/github/stars/carl800-1/stock-prediction-lab?style=for-the-badge)
+![GitHub forks](https://img.shields.io/github/forks/carl800-1/stock-prediction-lab?style=for-the-badge)
+![GitHub repo size](https://img.shields.io/github/repo-size/carl800-1/stock-prediction-lab?style=for-the-badge)
+![Deep Learning](https://img.shields.io/badge/deeplearning-30--models-success?style=for-the-badge)
+![Agent](https://img.shields.io/badge/agent-23--models-success?style=for-the-badge)
+![A-Share Test](https://img.shields.io/badge/A--share%20test-4--models-blue?style=for-the-badge)
 
----
+Forked from [huseinzol05/Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models), with added A-share (Chinese stock market) 4-model walk-forward backtest comparison, while preserving all original ML/DL models, trading agents, and simulations.
 
-<p align="center">
-  <a href="https://github.com/huseinzol05/Stock-Prediction-Models/blob/master/LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-Apache--License--2.0-yellow.svg"></a>
-  <a href="#"><img src="https://img.shields.io/badge/deeplearning-30--models-success.svg"></a>
-  <a href="#"><img src="https://img.shields.io/badge/agent-23--models-success.svg"></a>
-  <a href="#"><img src="https://img.shields.io/badge/A-share-4--models-blue.svg"></a>
-</p>
+**🙏 Special thanks to the original author Husein Zolkepli for his outstanding work!**
 
----
+## Key Features
 
-## Overview
+- 🧠 **18 Deep Learning Models** — LSTM, GRU, Transformer, Seq2Seq, VAE, etc.
+- 🤖 **23 Trading Agents** — Q-Learning, Actor-Critic, Evolution Strategy, Curiosity-driven, etc.
+- 📊 **4-Model A-Share Benchmark** — abu / myhhub / go-stock / LSTM rolling backtest
+- 🎲 **Monte Carlo Simulations** — Simple MC, dynamic volatility, multivariate drift, portfolio optimization
+- 🔗 **Stacking Ensembles** — Autoencoder + RNN + ARIMA + XGB multi-model fusion
+- 🌐 **TensorFlow.js Frontend** — Run LSTM predictions in the browser
 
-**Stock Prediction Lab** is a comprehensive stock forecasting research project, covering:
+## A-Share Model Benchmark
 
-- **ML/DL Prediction Models**: 18 models including LSTM, GRU, Transformer, etc.
-- **Trading Agents**: 23 reinforcement learning trading strategies (Q-Learning, Actor-Critic, Evolutionary Strategies, etc.)
-- **Stacking Ensembles**: Multi-model fusion predictions
-- **Simulations**: Monte Carlo simulations, portfolio optimization
-- **A-Share Model Benchmark**: Walk-forward backtest comparing 4 open-source models against Chinese stock market data (newly added)
+| Module | Description |
+|--------|-------------|
+| 📊 **4-Model Comparison** | `backtest/4_models_final.py` — Unified framework comparing 4 models |
+| 📈 **Rolling Backtest** | `backtest/rolling_backtest.py` — Walk-Forward validation, 6 rounds |
+| 📐 **Dual-Dimension Evaluation** | `backtest/dual_dimension_test.py` — Short-term (5d) + Long-term (20d) MAPE |
+| 📝 **Full Report** | `backtest/EXPERIMENT_REPORT.md` — Design, scoring, conclusions |
 
-## New: A-Share Model Benchmark
+**Key finding**: abu (RF+GBDT ensemble) scored highest overall (84.4), while go-stock led in short-term prediction (MAPE 1.21%).
 
-| Component | Description |
-|-----------|-------------|
-| 📊 **4-Model Comparison** | `backtest/4_models_final.py` — abu / myhhub / go-stock / LSTM |
-| 📈 **Rolling Backtest** | `backtest/rolling_backtest.py` — Walk-Forward validation |
-| 📐 **Dual-Dimension Test** | `backtest/dual_dimension_test.py` — Short-term + long-term evaluation |
-| 📝 **Experiment Report** | `backtest/EXPERIMENT_REPORT.md` — Full analysis & findings |
+## Quick Start
+
+```bash
+# Clone
+git clone https://github.com/carl800-1/stock-prediction-lab.git
+cd stock-prediction-lab
+
+# Run A-share model benchmark
+cd backtest
+pip install -r requirements.txt
+python 4_models_final.py
+python rolling_backtest.py
+python dual_dimension_test.py
+```
 
 ## Directory Structure
 
@@ -57,40 +65,47 @@
 └── output-agent/          # Agent trading result charts
 ```
 
-## Quick Start
+## Model List
 
-```bash
-# Clone
-git clone https://github.com/carl800-1/stock-prediction-lab.git
-cd stock-prediction-lab
+### Deep Learning Models
 
-# Run A-share model benchmark
-cd backtest
-pip install -r requirements.txt
-python 4_models_final.py
-python rolling_backtest.py
-python dual_dimension_test.py
-```
+| # | Model | File |
+|---|-------|------|
+| 1 | LSTM | `deep-learning/1.lstm.ipynb` |
+| 2 | LSTM Bidirectional | `deep-learning/2.bidirectional-lstm.ipynb` |
+| 3 | LSTM 2-Path | `deep-learning/3.lstm-2path.ipynb` |
+| 4 | GRU | `deep-learning/4.gru.ipynb` |
+| 5 | GRU Bidirectional | `deep-learning/5.bidirectional-gru.ipynb` |
+| 6 | GRU 2-Path | `deep-learning/6.gru-2path.ipynb` |
+| 7 | Vanilla | `deep-learning/7.vanilla.ipynb` |
+| 8 | Vanilla Bidirectional | `deep-learning/8.bidirectional-vanilla.ipynb` |
+| 9 | Vanilla 2-Path | `deep-learning/9.vanilla-2path.ipynb` |
+| 10 | LSTM Seq2Seq | `deep-learning/10.lstm-seq2seq.ipynb` |
+| 11 | LSTM Bidirectional Seq2Seq | `deep-learning/11.bidirectional-lstm-seq2seq.ipynb` |
+| 12 | LSTM Seq2Seq VAE | `deep-learning/12.lstm-seq2seq-vae.ipynb` |
+| 13 | GRU Seq2Seq | `deep-learning/13.gru-seq2seq.ipynb` |
+| 14 | GRU Bidirectional Seq2Seq | `deep-learning/14.bidirectional-gru-seq2seq.ipynb` |
+| 15 | GRU Seq2Seq VAE | `deep-learning/15.gru-seq2seq-vae.ipynb` |
+| 16 | Attention-is-all-you-Need | `deep-learning/16.attention-is-all-you-need.ipynb` |
+| 17 | CNN Seq2Seq | `deep-learning/17.cnn-seq2seq.ipynb` |
+| 18 | Dilated-CNN Seq2Seq | `deep-learning/18.dilated-cnn-seq2seq.ipynb` |
 
-## Credits
+### Trading Agents
 
-### Original Author
+Reinforcement learning agents in `agent/`: Turtle, Moving Average, Signal Rolling, Policy Gradient, Q-Learning (Double/Duel/Recurrent/Curiosity variants), Evolution Strategy, Actor-Critic, Neuro-Evolution, ABCD strategy, and more — 23 in total.
 
-This project is based on **[Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models)** by **Husein Zolkepli** — thank you for your outstanding work! 🙌
+## Related Projects
 
-**The original repository includes:**
-- 30+ ML/DL models for stock forecasting
-- 23 trading agents with various RL algorithms
-- Monte Carlo simulation systems
-- TensorFlow.js frontend visualization
-- Stacking ensembles and real-time trading
+- [huseinzol05/Stock-Prediction-Models](https://github.com/huseinzol05/Stock-Prediction-Models) — Original repository
 
-### Additions
+## Disclaimer
 
-A-share 4-model benchmark comparison (`backtest/` directory) added by **carl800-1**.
+- This software is for educational and research purposes only. It does not constitute financial advice.
+- It must not be used for commercial purposes or illegal activities. All responsibility rests with the user.
+- Stock market investment carries risks.
 
-## License
+## Contributors
 
-Apache License 2.0 (inherited from the original project)
-
-> ⚠️ **Disclaimer**: This project is for educational and research purposes only. It does not constitute financial advice. Stock market investment carries risks.
+<a href="https://github.com/carl800-1/stock-prediction-lab/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=carl800-1/stock-prediction-lab" />
+</a>
